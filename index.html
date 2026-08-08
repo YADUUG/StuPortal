@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A modern student portal for courses, attendance, finance, and quizzes.">
+  <title>CampusFlow — Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="CampusFlow home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 4 9.5 16 16l9-4.9V20h3V9.5L16 3Z"/><path d="M8 15v6c4 3.4 12 3.4 16 0v-6l-8 4.3L8 15Z"/></svg>
+        </span>
+        <span>Campus<span>Flow</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <p class="nav-label">Workspace</p>
+        <a class="nav-item active" href="#dashboard" data-section="dashboard">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/></svg></span>
+          Dashboard
+        </a>
+        <a class="nav-item" href="#courses" data-section="courses">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m12 3-10 5 10 5 8-4v6h2V8L12 3Z"/><path d="M6 12v5c3 2.7 9 2.7 12 0v-5l-6 3-6-3Z"/></svg></span>
+          Courses
+          <span class="nav-badge">9</span>
+        </a>
+        <a class="nav-item" href="#attendance" data-section="attendance">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm1 15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8h16v8Z"/></svg></span>
+          Attendance
+        </a>
+        <a class="nav-item" href="#finance" data-section="finance">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm1 13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6h18v6ZM3 8V7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v1H3Z"/></svg></span>
+          Finance
+        </a>
+        <a class="nav-item" href="#quiz-page" data-section="quizzes">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M19 2H5a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3Zm-8 15H6v-2h5v2Zm7-4H6v-2h12v2Zm0-4H6V7h12v2Z"/></svg></span>
+          Quizzes
+        </a>
+
+        <p class="nav-label nav-label-spaced">Account</p>
+        <a class="nav-item" href="#settings">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m19.4 13 .1-1-.1-1 2.1-1.7-2-3.5-2.6 1a7.8 7.8 0 0 0-1.7-1L14.8 3h-4l-.4 2.7c-.6.3-1.2.6-1.7 1l-2.6-1-2 3.5L6.3 11l-.1 1 .1 1-2.1 1.7 2 3.5 2.6-1a7.8 7.8 0 0 0 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.6 1 2-3.5L19.4 13ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg></span>
+          Settings
+        </a>
+        <a class="nav-item" href="#help">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 17h-2v-2h2v2Zm2.1-7.7-.9.9c-.8.7-1.2 1.3-1.2 2.8h-2v-.5c0-1.1.4-2.1 1.2-2.8l1.2-1.2c.4-.3.6-.8.6-1.3a2 2 0 0 0-4 0H8a4 4 0 1 1 7.1 2.1Z"/></svg></span>
+          Help Center
+        </a>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="sparkle">✦</div>
+        <strong>Study smarter</strong>
+        <p>Your AI study companion is ready to help.</p>
+        <button class="text-button" type="button" id="aiButton">Ask Campus AI <span>→</span></button>
+      </div>
+
+      <div class="sidebar-profile">
+        <div class="avatar" data-name="Aarav Sharma"></div>
+        <div>
+          <strong>Aarav Sharma</strong>
+          <span>BCA · 5th Semester</span>
+        </div>
+        <button class="icon-button more-button" type="button" aria-label="Profile options">•••</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" type="button" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+        </button>
+        <label class="search">
+          <svg viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 1 0 4.7 13.3l4.2 4.2 1.4-1.4-4.2-4.2A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+          <input id="searchInput" type="search" placeholder="Search courses, tasks, resources..." aria-label="Search portal">
+          <kbd>⌘ K</kbd>
+        </label>
+        <div class="top-actions">
+          <div class="live-clock" aria-label="Current time">
+            <i></i>
+            <span id="liveTime">--:--:--</span>
+          </div>
+          <button class="icon-button notification-button" type="button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24"><path d="M20 17h-1V10a7 7 0 0 0-6-6.9V2h-2v1.1A7 7 0 0 0 5 10v7H4v2h5a3 3 0 0 0 6 0h5v-2Zm-8 4a1 1 0 0 1-1-1h2a1 1 0 0 1-1 1Zm-5-4v-7a5 5 0 0 1 10 0v7H7Z"/></svg>
+            <span></span>
+          </button>
+          <div class="term-chip"><span></span> Spring 2026</div>
+        </div>
+      </header>
+
+      <section class="dashboard" id="dashboard">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">Saturday, 8 August</p>
+            <h1>Good afternoon, Aarav <span>👋</span></h1>
+            <p class="subtitle">Here's what's happening with your studies today.</p>
+          </div>
+          <button class="primary-button" type="button" id="scheduleButton">
+            <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm1 15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8h16v8Z"/></svg>
+            View schedule
+          </button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon lavender"><svg viewBox="0 0 24 24"><path d="m12 3-10 5 10 5 8-4v6h2V8L12 3Z"/><path d="M6 12v5c3 2.7 9 2.7 12 0v-5l-6 3-6-3Z"/></svg></div>
+            <div class="stat-content"><span>Subjects</span><strong>9</strong><small><b>6</b> in progress</small></div>
+            <span class="trend positive">BCA Sem V</span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon mint"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm1 15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8h16v8Z"/></svg></div>
+            <div class="stat-content"><span>Attendance</span><strong>94.2%</strong><small><b>Excellent</b> standing</small></div>
+            <span class="trend positive">↑ 1.8%</span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon peach"><svg viewBox="0 0 24 24"><path d="M20 4H4a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm1 13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6h18v6Z"/></svg></div>
+            <div class="stat-content"><span>Balance due</span><strong>₹18,500</strong><small>Due <b class="orange-text">Aug 24</b></small></div>
+            <button class="pay-button" type="button">Pay now</button>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M19 2H5a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3Zm-8 15H6v-2h5v2Zm7-4H6v-2h12v2Zm0-4H6V7h12v2Z"/></svg></div>
+            <div class="stat-content"><span>Quizzes</span><strong>3</strong><small>Due this week</small></div>
+            <span class="trend warning">1 tomorrow</span>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <div class="left-column">
+            <article class="panel" id="courses">
+              <div class="panel-heading">
+                <div><h2>Continue learning</h2><p>Pick up where you left off</p></div>
+                <a href="#all-courses">View all courses <span>→</span></a>
+              </div>
+              <div class="course-list" id="courseList"></div>
+            </article>
+
+            <article class="panel performance-panel" id="attendance">
+              <div class="panel-heading">
+                <div><h2>Academic performance</h2><p>Your progress this semester</p></div>
+                <select aria-label="Performance period"><option>This semester</option><option>Last semester</option></select>
+              </div>
+              <div class="performance-body">
+                <div class="gpa-score"><span>Current GPA</span><strong>3.78</strong><small>out of 4.0</small><div class="gpa-change">↑ 0.12 from last term</div></div>
+                <div class="chart-wrap">
+                  <div class="chart-grid"><span>4.0</span><span>3.0</span><span>2.0</span><span>1.0</span></div>
+                  <svg class="line-chart" viewBox="0 0 480 170" preserveAspectRatio="none" aria-label="GPA increased from 3.2 to 3.78">
+                    <defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6c55e0" stop-opacity=".25"/><stop offset="100%" stop-color="#6c55e0" stop-opacity="0"/></linearGradient></defs>
+                    <path class="area" d="M10 105 C60 98,75 115,110 96 S175 72,205 80 S260 64,300 57 S370 44,410 47 S450 30,470 25 L470 155 L10 155Z"/>
+                    <path class="chart-line" d="M10 105 C60 98,75 115,110 96 S175 72,205 80 S260 64,300 57 S370 44,410 47 S450 30,470 25"/>
+                    <g class="chart-points"><circle cx="10" cy="105" r="5"/><circle cx="110" cy="96" r="5"/><circle cx="205" cy="80" r="5"/><circle cx="300" cy="57" r="5"/><circle cx="410" cy="47" r="5"/><circle cx="470" cy="25" r="6"/></g>
+                  </svg>
+                  <div class="chart-labels"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="right-column">
+            <article class="panel schedule-panel">
+              <div class="panel-heading">
+                <div><h2>Today's schedule</h2><p>Saturday, 8 August</p></div>
+                <button class="icon-button" type="button" aria-label="More schedule options">•••</button>
+              </div>
+              <div class="timeline" id="timeline"></div>
+              <button class="outline-button" type="button">View full schedule</button>
+            </article>
+
+            <article class="panel deadline-panel">
+              <div class="panel-heading">
+                <div><h2>Upcoming deadlines</h2><p>Don't miss a thing</p></div>
+                <a href="#all-tasks">View all</a>
+              </div>
+              <div class="deadline-list" id="deadlineList"></div>
+            </article>
+
+            <article class="panel finance-panel" id="finance">
+              <div class="finance-copy"><span>Next payment</span><strong>₹18,500</strong><small>Due August 24, 2026</small></div>
+              <div class="finance-progress"><span><b>Paid ₹55,500</b><b>₹74,000 total</b></span><div><i></i></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="quiz-page" id="quiz-page" hidden>
+        <div class="quiz-page-header">
+          <div>
+            <p class="eyebrow">BCA · Semester V</p>
+            <h1>Web Fundamentals Quiz</h1>
+            <p class="subtitle">Test your HTML, CSS, and JavaScript fundamentals.</p>
+          </div>
+          <div class="quiz-score-chip"><span id="answeredCount">0</span>/<span id="totalQuestions">23</span> answered</div>
+        </div>
+
+        <div class="quiz-layout">
+          <article class="panel quiz-card">
+            <div id="quizQuestionView">
+              <div class="quiz-topline">
+                <span id="questionNumber">Question 1 of 23</span>
+                <span class="quiz-topic" id="quizTopic">HTML</span>
+              </div>
+              <div class="quiz-progress"><i id="quizProgress"></i></div>
+              <div id="questionContainer"></div>
+              <div class="quiz-actions">
+                <button class="outline-button quiz-nav-button" id="previousQuestion" type="button">← Previous</button>
+                <button class="primary-button" id="nextQuestion" type="button">Next question →</button>
+              </div>
+            </div>
+            <div class="quiz-result" id="quizResult" role="region" aria-live="polite" hidden></div>
+          </article>
+
+          <aside class="panel quiz-sidebar">
+            <h2>Quiz overview</h2>
+            <p>Choose one answer for every question, then submit to see your result.</p>
+            <div class="question-palette" id="questionPalette"></div>
+            <div class="quiz-details">
+              <span><b>Questions</b><strong id="quizQuestionCount">23</strong></span>
+              <span><b>Pass mark</b><strong>60%</strong></span>
+              <span><b>Attempts</b><strong>Unlimited</strong></span>
+            </div>
+            <button class="primary-button submit-quiz" id="submitQuiz" type="button">Submit quiz</button>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <script src="script.js"></script>
+</body>
+</html>
